@@ -1,0 +1,163 @@
+:root {
+  --bg-main: #0b0b0f;
+  --bg-panel: #111118;
+  --bg-card: #17171f;
+  --accent: #e50914;
+  --accent-soft: rgba(229, 9, 20, 0.25);
+  --text-main: #ffffff;
+  --text-muted: #9fa0b3;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #0c0c12, #07070a);
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text-main);
+}
+
+/* ===== CONTENEDOR ===== */
+#GALLERY {
+  min-height: 100vh;
+  padding: 1.5rem;
+  display: none;
+  animation: pageFade 0.6s ease;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gallery-wrapper {
+  margin-top: 4.5rem;
+}
+
+/* ===== BOTÓN ===== */
+.btn-back {
+  background: linear-gradient(135deg, var(--accent), #ff4141);
+  border: none;
+  color: #fff;
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 25px var(--accent-soft);
+  transition: all 0.25s ease;
+}
+
+.btn-back:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px var(--accent-soft);
+}
+
+/* ===== LOADING ===== */
+.gallery-loading {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin: 2.5rem 0;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid #2a2a33;
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== HEADER ===== */
+.gallery-header {
+  margin: 2rem 0 1.8rem;
+  padding: 1.4rem;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #15151d, #0f0f15);
+  display: flex;
+  gap: 0.8rem; /* 🔥 texto más cerca */
+  align-items: center;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.65);
+}
+
+/* ===== IMAGEN CUADRADA SIN CORTE ===== */
+#galleryBanner {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;   /* 🔥 NO RECORTA */
+  background: #000;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* ===== TEXTO ===== */
+.gallery-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gallery-info h1 {
+  margin: 0;
+  font-size: 1.8rem; /* 🔥 MÁS GRANDE */
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.gallery-info p {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ===== GRID ===== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 18px;
+}
+
+/* ===== TARJETAS ===== */
+.gallery-grid img,
+.gallery-grid video {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: #000;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-grid img:hover,
+.gallery-grid video:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 30px 80px rgba(229,9,20,0.35);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .gallery-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #galleryBanner {
+    width: 100px;
+    height: 100px;
+  }
+}

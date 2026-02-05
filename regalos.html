@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Regalos Gratuitos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: #000;
+      color: #fff;
+      padding-top: 70px; /* espacio para barra superior */
+    }
+
+    /* ===== BARRA SUPERIOR ===== */
+    .nav-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #000;
+      border-bottom: 1px solid #111;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      z-index: 1000;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 26px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #00ffd5, #00aaff);
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .nav-btn i {
+      font-size: 15px;
+    }
+
+    .nav-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(0, 255, 200, 0.5);
+    }
+
+    /* ===== SECCIÓN ===== */
+    .section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #00ffd5;
+      font-size: 30px;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .feature-item {
+      background: #111;
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      transition: 0.35s;
+      border: 1px solid #222;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 28px rgba(0, 255, 200, 0.28);
+      border-color: #00ffd5;
+    }
+
+    .feature-icon {
+      font-size: 38px;
+      color: #00ffd5;
+      margin-bottom: 14px;
+    }
+
+    .feature-title {
+      font-size: 18px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .feature-text {
+      font-size: 14px;
+      color: #bdbdbd;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .btn-entrar {
+      display: inline-block;
+      padding: 11px 30px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #00ffd5, #00aaff);
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-entrar:hover {
+      transform: scale(1.07);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== BOTONES ARRIBA ===== -->
+  <div class="nav-top">
+    <a href="index.html" class="nav-btn">
+      <i class="fas fa-house"></i> Inicio
+    </a>
+    <a href="javascript:history.back()" class="nav-btn">
+      <i class="fas fa-arrow-left"></i> Retroceder
+    </a>
+  </div>
+
+  <!-- ===== CONTENIDO ===== -->
+  <section class="section" id="REGALOS">
+    <h2 class="section-title">REGALOS GRATUITOS</h2>
+
+    <div class="features-grid">
+
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+        <h3 class="feature-title">Yape FAKE</h3>
+        <p class="feature-text">
+          Herramienta presentada únicamente con fines educativos y demostrativos.
+          El uso indebido es responsabilidad del usuario.
+        </p>
+        <a href="yape.html" class="btn-entrar">Acceder</a>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+        <h3 class="feature-title">BCP FAKE</h3>
+        <p class="feature-text">
+          Simulación desarrollada exclusivamente para aprendizaje y pruebas visuales.
+          No se promueve su uso indebido.
+        </p>
+        <a href="bcp.html" class="btn-entrar">Acceder</a>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+        <h3 class="feature-title">Información Izipay</h3>
+        <p class="feature-text">
+          Obtención de datos referenciales a partir de códigos QR,
+          basada en información disponible públicamente.
+        </p>
+        <a href="izipay.html" class="btn-entrar">Acceder</a>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+        <h3 class="feature-title">Consulta Nombre a DNI</h3>
+        <p class="feature-text">
+          Búsqueda de DNI mediante nombre y apellido,
+          utilizando únicamente fuentes públicas autorizadas.
+        </p>
+        <a href="https://dniperu.com/buscar-dni-por-nombre/" target="_blank" class="btn-entrar">
+          Acceder
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

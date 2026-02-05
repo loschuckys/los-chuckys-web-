@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title> Los Chuckys</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css">
+
+  <style>
+    :root {
+      --bg: #000;
+      --panel: #0b0b0b;
+      --accent: #8b0000;
+      --border: #1f1f1f;
+      --text: #fff;
+      --muted: #aaa
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif
+    }
+
+    .header {
+      border-bottom: 2px solid var(--accent)
+    }
+
+    .header-bar {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px
+    }
+
+    .logo {
+      font-weight: 900;
+      letter-spacing: 1px
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      background: #000
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .hero-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px;
+      font-size: 22px;
+      font-weight: 900;
+      background: linear-gradient(to top, rgba(0, 0, 0, .85), transparent)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 14px
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .6)
+    }
+
+    .media-box {
+      width: 100%;
+      aspect-ratio: 9/16;
+      background: #000;
+      position: relative
+    }
+
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--accent);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      border-radius: 4px
+    }
+
+    .nav {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(to top, #000 65%, transparent);
+      padding: 14px;
+      display: flex;
+      gap: 12px
+    }
+
+    .nav button {
+      flex: 1;
+      height: 48px;
+      background: #111;
+      border: 1px solid var(--accent);
+      color: #fff;
+      font-weight: 800;
+      border-radius: 10px;
+      font-size: 14px
+    }
+
+    .nav button:disabled {
+      opacity: .35
+    }
+
+    .empty {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header-bar">
+      <div onclick="history.back()">←</div>
+    <style>
+.logo img {
+  width: 120px;     /* 👈 tamaño pequeño */
+  height: auto;    /* mantiene proporción */
+  display: block;
+  margin: 0 auto;  /* centrado */
+}
+</style>
+
+<div class="logo">
+  <img src="https://i.postimg.cc/436Kzv1f/Picsart-26-01-24-19-50-22-447.png" alt="LOS CHUCKYS">
+</div>
+
+      <div></div>
+    </div>
+  </header>
+
+  <section id="hero"></section>
+  <main id="grid" class="grid"></main>
+
+  <div class="nav">
+    <button id="prev">← ANTERIOR</button>
+    <button id="next">SIGUIENTE →</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.min.js"></script>
+
+  <script>
+    const API = "https://chucky-server-kappa.vercel.app/api/resources";
+    const params = new URLSearchParams(location.search);
+
+    const slug = params.get("g") || "";
+    const title = params.get("t") || "";
+    const image = params.get("i") || "";
+
+    const hero = document.getElementById("hero");
+    const grid = document.getElementById("grid");
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+
+    let items = [];
+    let page = 0;
+    const PER_PAGE = 4;
+
+    if (title || image) {
+      if (title) document.title = title + " | Los Chuckys";
+      hero.innerHTML = `
+    <div class="hero">
+      ${image ? `<img src="${image}" alt="${title}">` : ""}
+      ${title ? `<div class="hero-title">${title}</div>` : ""}
+    </div>
+  `;
+    }
+
+    fetch(`${API}?gallery=${encodeURIComponent(slug)}`)
+      .then(r => r.json())
+      .then(data => {
+        items = data?.resources || [];
+        if (!items.length) {
+          grid.innerHTML = `<div class="empty">No hay contenido</div>`;
+          prev.disabled = true;
+          next.disabled = true;
+          return;
+        }
+        render();
+      })
+      .catch(() => {
+        grid.innerHTML = `<div class="empty">Error cargando contenido</div>`;
+        prev.disabled = true;
+        next.disabled = true;
+      });
+
+    function render() {
+      grid.innerHTML = "";
+      const start = page * PER_PAGE;
+      const end = start + PER_PAGE;
+
+      items.slice(start, end).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        if (item.type === "video") {
+          card.innerHTML = `
+        <div class="media-box">
+          <span class="badge">VIDEO</span>
+          <video playsinline controls>
+            <source src="${item.url}" type="video/mp4">
+          </video>
+        </div>
+      `;
+        } else {
+          card.innerHTML = `
+        <div class="media-box">
+          <span class="badge">IMG</span>
+          <img src="${item.url}" loading="lazy">
+        </div>
+      `;
+        }
+
+        grid.appendChild(card);
+      });
+
+      const videos = grid.querySelectorAll("video");
+      videos.forEach(v => new Plyr(v, { controls: ["play", "progress", "mute", "fullscreen"] }));
+
+      prev.disabled = page === 0;
+      next.disabled = end >= items.length;
+      window.scrollTo({ top: 0 });
+    }
+
+    next.onclick = () => { if ((page + 1) * PER_PAGE < items.length) { page++; render(); } };
+    prev.onclick = () => { if (page > 0) { page--; render(); } };
+  </script>
+
+</body>
+
